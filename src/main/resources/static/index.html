@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Realtime Chat Platform</title>
+    <link rel="stylesheet" href="/styles.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <h1>Chat Platform</h1>
+        <section id="auth-panel">
+            <h2>Account</h2>
+            <input id="displayName" placeholder="Display name" type="text"/>
+            <input id="email" placeholder="Email" type="email"/>
+            <input id="password" placeholder="Password" type="password"/>
+            <div class="row">
+                <button id="register-btn" type="button">Register</button>
+                <button id="login-btn" type="button">Login</button>
+            </div>
+            <p id="auth-status" class="muted"></p>
+        </section>
+        <section>
+            <h2>Users</h2>
+            <ul id="user-list"></ul>
+        </section>
+        <section>
+            <h2>Conversations</h2>
+            <ul id="conversation-list"></ul>
+        </section>
+    </aside>
+
+    <main class="chat">
+        <header class="chat-header">
+            <h2 id="conversation-title">Select a conversation</h2>
+        </header>
+        <div id="messages" class="messages"></div>
+        <form id="message-form">
+            <textarea id="message-input" placeholder="Type a message..." rows="2" disabled></textarea>
+            <button type="submit" disabled id="send-btn">Send</button>
+        </form>
+    </main>
+
+    <section class="call-panel">
+        <h2>Calls</h2>
+        <p id="call-status" class="call-status-text muted">Select a chat to call</p>
+
+        <div id="incoming-call" class="incoming-call hidden">
+            <p id="incoming-call-label" class="incoming-call-label">Incoming call</p>
+            <div class="row incoming-actions">
+                <button id="accept-call-btn" type="button" class="btn-accept">Accept</button>
+                <button id="reject-call-btn" type="button" class="btn-reject">Decline</button>
+            </div>
+        </div>
+
+        <div id="video-area" class="video-area hidden">
+            <div class="video-stage">
+                <video id="remote-video" autoplay playsinline></video>
+                <video id="local-video" class="pip-video" autoplay muted playsinline></video>
+                <span class="pip-label">You</span>
+            </div>
+        </div>
+
+        <div id="call-active-ui">
+            <div class="call-toolbar">
+                <button id="audio-call-btn" type="button" class="call-btn" disabled title="Audio call">🎧 Audio</button>
+                <button id="video-call-btn" type="button" class="call-btn" disabled title="Video call">📹 Video</button>
+                <button id="hangup-btn" type="button" class="call-btn btn-hangup" disabled title="Hang up">✕ End</button>
+            </div>
+        </div>
+
+        <section class="call-history-section">
+            <h3>Call history</h3>
+            <ul id="call-history-list" class="call-history-list"></ul>
+        </section>
+
+        <div id="call-detail" class="call-detail hidden">
+            <button id="call-detail-back" type="button" class="call-detail-back">← Back</button>
+            <h3 id="call-detail-title">Call</h3>
+            <p id="call-detail-meta" class="muted"></p>
+            <div id="call-transcript-empty" class="muted hidden">No speech captured for this call.</div>
+            <ul id="call-transcript-list" class="call-transcript-list"></ul>
+        </div>
+    </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
